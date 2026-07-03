@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { sendContactForm } from "./actions";
 
 const generateUpcomingDates = () => {
     const dates = [];
@@ -109,15 +110,13 @@ export default function Home() {
         };
 
         try {
-            const response = await fetch("https://formspree.io/f/xeebvenn", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                },
-                body: JSON.stringify(payload),
-            });
-            if (response.ok) setStep(4);
+            const result = await sendContactForm(payload);
+
+            if (result.success) {
+                setStep(4);
+            } else {
+                console.error(result.error);
+            }
         } catch (err) {
             console.error(err);
         } finally {
